@@ -63,7 +63,10 @@ const BLOCKS = {
        tests: ['my_glasses', 'your_balloon', 'thankyou', 'canyou'] },
 };
 const INTRO_VIDEO = 'intro';
-const mp4 = (name) => `${CONFIG.baseUrl}mp4/${name}.mp4`;
+// Accepts a file name in baseUrl/mp4/ or a full https:// URL.
+const mp4 = (name) => name.startsWith('http') ? name : `${CONFIG.baseUrl}mp4/${name}.mp4`;
+// Closing clip, played after the last block (same file for every participant).
+const ENDING_VIDEO = 'https://raw.githubusercontent.com/Regenchen/OHWR-lookit-stimuli/master/mp4/ending.mp4';
 
 // The three blocks are shown in a random order (Lookit "permute").
 const blockOrder = jsPsych.randomization.shuffle(Object.keys(BLOCKS).map(Number));
@@ -461,6 +464,7 @@ const preloadAll = {
   show_progress_bar: true,
   continue_after_error: true,
 };
+preloadAll.video.push(mp4(ENDING_VIDEO));
 
 // trial_order = position among ALL video trials (intro = 1, then each block's
 // first video and its four test videos), whether or not they are recorded.
@@ -498,6 +502,9 @@ function buildBlock(b, position) {
 }
 const experimentTrials = blockOrder.flatMap((b, i) => buildBlock(b, i + 1));
 
+// Ending clip after the last block. Not recorded (set the 3rd argument to true to record it).
+const endingVideo = videoTrial('ending-video', ENDING_VIDEO, false, { phase: 'ending' });
+
 /* ---- 5. Debriefing + saving ---- */
 const debrief = {
   type: jsPsychHtmlButtonResponse,
@@ -529,6 +536,7 @@ const timeline = [
   guard(preloadAll),
   guard(introVideo),
   ...experimentTrials.map(guard),
+  guard(endingVideo),
   debrief,
   goodbye,
 ];
