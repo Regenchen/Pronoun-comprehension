@@ -5,8 +5,8 @@
  * - Written with backticks (`...`) so they can span several lines.
  * - Keep this file loaded BEFORE experiment.js (index.html already does).
  * ========================================================================== */
-// Parental survey (Qualtrics) shown on the final pages.
-const SURVEY_URL = 'https://ssd.az1.qualtrics.com/jfe/form/SV_bOdyNmc2bCzP6ke';
+// Box folder where participants upload their zip file.
+const BOX_URL = 'https://uchicago.app.box.com/f/6f5d532747be40718dc1276c5057d901';
 
 const TEXT = {
 
@@ -64,32 +64,30 @@ const TEXT = {
   /* ---- Debriefing ---- */
   debrief: {
     body: `
-      <h2>One last step 🎉</h2>
+      <h2>Thank you so much for your participation! 🎁</h2>
       <p>Words like "I" and "you" are special because their meaning shifts depending on who is speaking and who they
       are talking to. Although we use these words effortlessly every day, learning how to use and understand them is
-      actually quite a remarkable achievement for young children! How do children make this leap? Does the language
-      they hear around them help? And might their family and social environments also play a role?</p>
-      <p>To help us explore these questions, we invite you to complete a short <strong>parental survey</strong>
-      <a href="${SURVEY_URL}" target="_blank" rel="noopener noreferrer"><strong>HERE</strong></a>. The survey
-      typically takes around 15 minutes to complete and should take no more than 20 minutes. You are also welcome to
-      save the link and come back to it whenever it's more convenient for you:
-      <strong>${SURVEY_URL}</strong></p>
-      <p>Afterwards, to thank you for your participation, we'll be emailing you a
-      <strong>$20 Amazon gift card (for Amazon.com)</strong>. This should arrive in your inbox within the next week
-      after we check your experiment video and parental survey. If you don't hear from us by then, feel free to reach
-      out at chatterlab@uchicago.edu. We may also invite you to paid follow-up studies if you're interested!</p>
+      actually quite a remarkable achievement for young children! How do children make this leap? We are trying to
+      find out the answer in this study. Thank you for helping us with it!</p>
+      <p>To thank you for your participation, we'll be emailing you a $10 Amazon gift card (for Amazon.com). This
+      should arrive in your inbox within the next week after we check your experiment video. If you don't hear from
+      us by then, feel free to reach out at chatterlab@uchicago.edu.</p>
       <p><strong>Thank you so much for participating! We're so glad to witness part of your child's developmental
       journey.</strong></p>
-      <p style="border:2px solid #444; padding:12px; border-radius:6px"><strong>Please also:</strong> when you click
-      <strong>Finish</strong>, a zip file with your session's recordings will download to your computer. Please
-      <strong>email that zip file to chatterlab@uchicago.edu</strong> so we can receive your child's data and send your
-      gift card.</p>`,
+      <div style="border:3px solid #c0392b; background:#fff5f4; padding:14px 16px; border-radius:8px; margin-top:20px">
+        <p style="margin:0 0 8px"><strong style="font-size:1.15em">⚠️ Important: you must click “Finish” below to
+        start the download.</strong></p>
+        <p style="margin:0 0 8px">Nothing is saved until you click <strong>Finish</strong>. A zip file with your
+        session's recordings will then download to your computer.</p>
+        <p style="margin:0"><strong>Please upload that zip file to our UChicago Box folder:</strong>
+        <a href="${BOX_URL}" target="_blank" rel="noopener noreferrer"><strong>click here to open the upload page</strong></a>
+        so we can receive your child's data and send your gift card.</p>
+      </div>`,
     button: 'Finish',
     goodbye: `<h2>All done!</h2>
-      <p>Please email the zip file that just downloaded to <strong>chatterlab@uchicago.edu</strong>.
-      If you can't find it, check your Downloads folder.</p>
-      <p>If you haven't yet, please complete the
-      <a href="${SURVEY_URL}" target="_blank" rel="noopener noreferrer"><strong>parental survey</strong></a>.</p>
+      <p>A zip file with your recordings should have just downloaded. (If you can't find it, check your Downloads folder.)</p>
+      <p><strong>Please upload the zip file to our UChicago Box folder:</strong>
+      <a href="${BOX_URL}" target="_blank" rel="noopener noreferrer"><strong>click here to open the upload page</strong></a>.</p>
       <p>You may then close this window.</p>`,
   },
 };
